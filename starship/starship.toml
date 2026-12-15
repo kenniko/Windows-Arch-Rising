@@ -1,0 +1,101 @@
+# Starship Prompt - BlueAquamarine Palette
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+palette = "blueaquamarine"
+
+format = """
+[](accent)\
+$os\
+$username\
+[](bg:surface fg:accent)\
+$directory\
+[](fg:surface bg:accent_soft)\
+$git_branch\
+$git_status\
+[](fg:accent_soft bg:surface_alt)\
+$nodejs\
+$python\
+$rust\
+$golang\
+[](fg:surface_alt)\
+$fill\
+$cmd_duration\
+$line_break\
+$character"""
+
+# MATUGEN_STARSHIP_START
+[palettes.blueaquamarine]
+base = "#131313"
+surface = "#1f1f1f"
+surface_alt = "#2a2a2a"
+accent = "#c6c6c6"
+accent_bright = "#e2e2e2"
+accent_soft = "#474747"
+text = "#e2e2e2"
+subtext = "#c6c6c6"
+teal = "#919191"
+# MATUGEN_STARSHIP_END
+
+[os]
+disabled = false
+style = "bg:accent fg:text bold"
+format = "[ $symbol ]($style)"
+
+[os.symbols]
+Windows = ""
+
+[username]
+show_always = false
+style_user = "bg:accent fg:text bold"
+format = "[$user ]($style)"
+
+[directory]
+style = "bg:surface fg:text bold"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = ""
+style = "bg:accent_soft fg:text"
+format = "[ $symbol $branch ]($style)"
+
+[git_status]
+style = "bg:accent_soft fg:accent_bright"
+format = "[$all_status$ahead_behind ]($style)"
+
+[nodejs]
+symbol = ""
+style = "bg:surface_alt fg:teal"
+format = "[ $symbol ($version) ]($style)"
+
+[python]
+symbol = ""
+style = "bg:surface_alt fg:teal"
+format = "[ $symbol ($version) ]($style)"
+
+[rust]
+symbol = ""
+style = "bg:surface_alt fg:accent_bright"
+format = "[ $symbol ($version) ]($style)"
+
+[golang]
+symbol = ""
+style = "bg:surface_alt fg:teal"
+format = "[ $symbol ($version) ]($style)"
+
+[fill]
+symbol = " "
+
+[cmd_duration]
+min_time = 1000
+style = "fg:subtext"
+format = "[󱦟 $duration]($style)"
+
+[character]
+success_symbol = "[❯](bold accent)"
+error_symbol = "[❯](bold teal)"
+vimcmd_symbol = "[❮](bold teal)"
+
+

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "builtin",
+    "source": "arch",
+    "color": {
+      "2": "bright_black",
+      "1": "white"
+    },
+    "padding": {
+      "left": 2,
+      "right": 4,
+      "top": 1
+    }
+  },
+  "display": {
+    "separator": ": ",
+    "key": {
+      "width": 16
+    },
+    "color": {
+      "keys": "white",
+      "title": "white",
+      "separator": "bright_black"
+    }
+  },
+  "modules": [
+    "title",
+    "separator",
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    {
+      "type": "wm",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "theme",
+      "format": "Fluent (Dark Mode)"
+    },
+    "terminal",
+    "terminalfont",
+    {
+      "type": "cpu",
+      "format": "{name}"
+    },
+    {
+      "type": "gpu",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "format": "{used} / {total}"
+    },
+    "break",
+    {
+      "type": "colors",
+      "symbol": "block",
+      "paddingLeft": 0,
+      "block": {
+        "width": 2,
+        "range": [
+          0,
+          7
+        ]
+      }
+    }
+  ]
+}

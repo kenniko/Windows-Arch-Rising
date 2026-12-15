@@ -1,0 +1,1393 @@
+/*VARIABLES AND SOME DEFAULT SETTINGS*/
+/* MATUGEN_ROOT_START */
+:root {
+  --rosewater: #000000;
+  --flamingo: #ffffff;
+  --pink: #ffffff;
+  --mauve: #d4d4d4;
+  --red: #ffffff;
+  --maroon: #000000;
+  --peach: #ffffff;
+  --peachedit: #d4d4d4;
+  --peachedit2: #ffffff;
+  --yellow: #000000;
+  --green: #ffffff;
+  --teal: #d4d4d4;
+  --sky: #ffffff;
+  --sapphire: #000000;
+  --blue: #ffffff;
+  --lavender: #e2e2e2;
+  --text: #e2e2e2;
+  --subtext1: #c6c6c6;
+  --subtext0: #919191;
+  --overlay2: #919191;
+  --overlay1: #474747;
+  --overlay0: #353535;
+  --surface2: #2a2a2a;
+  --surface1: #1f1f1f;
+  --base: #131313;
+  --winbutton: #e2e2e2;
+  --icon: #ffffff;
+  --basetransparent: rgba(19, 19, 19, 0.88);
+  --mantle: rgba(27, 27, 27, 0.96);
+  --crust: rgba(14, 14, 14, 0.98);
+}
+/* MATUGEN_ROOT_END */
+
+
+
+
+
+
+
+
+
+
+
+
+
+*{
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 600;
+    font-family: "JetBrainsMono NFP";
+    margin: 0;
+    padding: 0;
+}
+/*GENERAL CONFIGRATIONS*/
+.yasb-bar {
+    padding: 0 6px;
+    margin: 0;
+    background-color: transparent;
+    border-radius: 12px;
+}
+.widget {
+    padding: 0 6px;
+    margin: 0 3px;
+    border-radius: 10px;
+    border: 1px solid rgba(198, 198, 198, 0);
+}
+.widget .icon {
+    font-size: 18px;
+}
+.widget .label {
+    color: var(--text);
+}
+/*WIDGET*/
+.home-widget {
+    margin: 5px 2px 5px 4px;
+    padding: 0 8px;
+    background-color: rgba(40, 40, 40, 0.4);
+    border-radius: 10px;
+}
+.home-widget .icon {
+    color: var(--icon);
+    font-size: 15px;
+}
+/*HOME WIDGET DROPDOWN*/
+.home-menu {
+    background-color: var(--mantle);
+    padding: 4px;
+    margin-left: 0px;
+    border-radius: 10px;
+    border: 1px solid var(--subtext0);
+}
+.home-menu .menu-item {
+    padding: 6px 48px 7px 16px;
+    font-size: 12px;
+    font-family: 'Segoe UI';
+    font-weight: 600;
+    border-radius: 6px;
+}
+.home-menu .menu-item:hover {
+    background-color: rgba(198, 198, 198, 0.16);
+    color: var(--lavender);
+}
+.home-menu .separator {
+    max-height: 1px;
+    background-color: rgba(198, 198, 198, 0.25);
+}
+/*KOMOREBI WORKSPACES WIDGET*/
+.komorebi-workspaces {
+    margin: 5px 2px;
+    padding: 0 6px;
+    background-color: rgba(40, 40, 40, 0.4);
+    border-radius: 10px;
+}
+.komorebi-active-layout .label {
+    margin: 0 6px;
+    padding-bottom: 0px;
+    font-size: 13px;
+    color: var(--base);
+}
+
+.komorebi-active-layout {
+    background-color: var(--icon);
+    border: 0px solid var(--icon);
+    margin: 5px 2px;
+    border-radius: 10px;
+}
+
+.komorebi-layout-menu {
+    background-color: var(--base);
+    border: 0px solid var(--text);
+    border-radius: 6px;
+}
+.komorebi-layout-menu .menu-item {
+    padding: 8px 10px;
+    font-size: 15px;
+    color: var(--text); 
+    font-weight: 600;
+}
+.komorebi-layout-menu .menu-item-icon {
+    color: var(--text);
+    font-size: 15px;
+}
+.komorebi-layout-menu .menu-item-text {
+    font-family: 'Segoe UI';
+    padding-left:0px;
+    font-size: 12px;
+} 
+.komorebi-layout-menu .menu-item:hover {
+    background-color:rgba(128, 128, 128, 0.15);
+    color: #fff;
+} 
+.komorebi-layout-menu .separator {
+    max-height: 1px;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+.komorebi-workspaces .offline-status {
+    color: #131313;
+    font-size: 12px;
+    padding: 0 4px;
+    font-weight: 600;
+}
+.komorebi-workspaces .ws-btn {
+    border: none;
+    background-color: var(--overlay2);
+    margin: 0px 4px;
+    padding: 0;
+    color: rgba(0, 0, 0, 0);
+    border-radius: 5px;
+    height: 10px;
+    width: 10px;
+}
+.komorebi-workspaces .ws-btn.populated {
+    background-color: var(--sky);
+}
+.komorebi-workspaces .ws-btn.active {
+    color: rgba(198, 198, 198, 0);
+    background-color: #c6c6c6;
+    width: 36px;
+    height: 10px;
+    border-radius: 5px;
+}
+/*WEATHER WIDGET*/
+.weather-widget {
+    padding: 0 6px;
+}
+.weather-widget .icon {
+    color: var(--yellow);
+    padding: 6px;
+}
+.weather-widget .label {
+    font-size: 13px;
+    font-family: "JetBrainsMono NFP";
+}
+/*ACTIVE WINDOW WIDGET*/
+.active-window-widget {
+    margin: 5px 2px;
+    padding: 0 8px;
+    background-color: rgba(40, 40, 40, 0.4);
+    border-radius: 10px;
+}
+.active-window-widget .label {
+    font-size: 12px;
+    font-family: "JetBrainsMono NFP";
+    color: var(--text);
+}
+.active-window-widget .icon {
+    padding-right: 6px;
+    border: none;
+}
+/*CLOCK - CALENDAR WIDGET*/
+.clock-widget .label {
+    font-size: 13px;
+    font-family: "JetBrainsMono NFP";
+    color: var(--base);
+    font-weight: bold;
+    padding: 0 6px;
+}
+
+.clock-widget {
+    margin: 5px 2px;
+    padding: 0 6px;
+    border: 0px solid #c6c6c6;
+    border-radius: 10px;
+    background-color: #c6c6c6;
+}
+
+/*CLOCK - CALENDAR WIDGET DROPDOWN*/
+.calendar {
+    background-color: var(--base);
+    padding-right: 8px;
+    border: 1px solid var(--base);
+    border-radius: 6px;
+}
+.calendar .calendar-table,
+.calendar .calendar-table::item {
+    background-color: #131313;
+    color: #131313;
+    font-family: 'Segoe UI';
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;  
+}
+.calendar .calendar-table::item:selected {
+    color: #131313;
+}
+.calendar .day-label {
+    margin-top: 20px;
+}
+.calendar .day-label,
+.calendar .month-label,
+.calendar .date-label {
+    font-family: 'Segoe UI';
+    font-size: 16px;
+    color: #131313;
+    font-weight: 700;
+    min-width: 180px;
+    max-width: 180px;
+}
+.calendar .month-label {
+    font-weight: normal;
+}
+.calendar .date-label {
+    font-size: 88px;
+    font-weight: 900;
+    color: #131313;
+    margin-top: -20px;
+}
+/*DISK WIDGET*/
+.disk-widget {
+    padding: 0;
+}
+/*DISK DROPDOWN*/
+.disk-group {
+    background-color: var(--mantle);    
+}
+.disk-group-row {
+    min-width: 220px;
+    max-width: 220px;
+    max-height: 40px;
+    margin: 0;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid rgba(128, 128, 128, 0);
+}
+.disk-group-row:hover {
+    background-color:rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.disk-group-label-bar{
+    max-height: 8px;
+    border:0px solid rgba(128, 128, 128, 0);
+    background-color: rgba(198, 198, 198, 0.3);
+    border-radius: 4px;
+}
+.disk-group-label-bar::chunk{
+    background-color: rgba(198, 198, 198, 1);
+    border-radius: 4px;
+}
+.disk-group-label {
+    font-size: 13px;
+}
+.disk-group-label-size {
+    font-size: 12px;
+    color: rgba(226, 226, 226, 0.5);
+}
+/*AUDIO WIDGET*/
+.volume-widget {
+    margin: 5px 2px;
+    border: 0px solid var(--text);
+    border-radius: 10px;
+    background-color: rgba(40, 40, 40, 0.4);
+    padding: 0 6px;
+}
+.volume-widget .icon {
+    padding: 0 4px;
+    color: var(--icon);
+}
+.volume-widget .label {
+    font-size: 12px;
+    font-family: "JetBrainsMono NFP";
+    color: var(--text);
+    padding-right: 4px;
+}
+/*AUDIO DROPDOWN*/
+.audio-menu {
+    background-color: var(--mantle);
+    border-radius: 10px;
+    border: 1px solid var(--subtext0);
+}
+.audio-container .device {
+    font-family: "JetBrainsMono NFP";
+    background-color: transparent;
+    border: none;
+    padding: 6px 8px 6px 4px;
+    margin: 2px 0;
+    font-size: 13px;
+    border-radius: 6px;
+}
+.audio-container .device.selected {
+    background-color: rgba(198, 198, 198, 0.16);
+}
+.audio-container .device:hover {
+    background-color: rgba(198, 198, 198, 0.1);
+}
+
+/*MEDIA WIDGET*/
+.media-widget {
+    margin: 5px 2px;
+    background-color: rgba(40, 40, 40, 0.4);
+    border: 0px solid var(--surface2);
+    border-radius: 10px;
+    padding: 0 6px;
+}
+.media-widget .label {
+    font-family: "JetBrainsMono NFP";
+    font-size: 12px;
+    color: var(--text);
+    padding-right: 6px;
+}
+.media-widget .btn {
+    color: var(--icon);
+    padding-top: 1px;
+}
+.media-widget .icon{
+    padding-left: 4px;
+    color: var(--icon);
+}
+/*NOTIFICATIONS WIDGET*/
+.notifications-widget {
+    margin: 5px 2px;
+    padding: 0 8px;
+    background-color: rgba(40, 40, 40, 0.4);
+    border-radius: 10px;
+}
+.notifications-widget .icon {
+    color: var(--icon);
+    font-size: 14px;
+}
+.notifications-widget .label {
+    color: var(--text);
+    font-size: 12px;
+}
+/*CPU & MEMORY WIDGET*/
+.cpu-widget,
+.memory-widget {
+    margin: 5px 2px;
+    padding: 0 8px;
+    background-color: rgba(40, 40, 40, 0.4);
+    border-radius: 10px;
+}
+.cpu-widget .icon,
+.memory-widget .icon {
+    color: var(--icon);
+    font-size: 13px;
+    padding-right: 4px;
+}
+.cpu-widget .label,
+.memory-widget .label {
+    color: var(--text);
+    font-size: 12px;
+    font-family: "JetBrainsMono NFP";
+}
+/*WALLPAPERS WIDGET*/
+.wallpapers-widget {
+    padding: 0 6px;
+    margin: 5px 2px;
+    background-color: rgba(40, 40, 40, 0.4);
+    border-radius: 10px;
+}
+.wallpapers-widget .icon,
+.wallpapers-widget .label {
+    color: var(--sapphire);
+}
+/*WALLPAPERS GALLERY*/
+.wallpapers-gallery-window {
+    background-color: #131313;
+    border: 0;
+    margin: 0;
+}
+.wallpapers-gallery-buttons {
+    font-size: 12px;
+    font-family: 'Bahnschrift';
+    background-color:#131313;
+    color: white;
+    border: none;
+    font-size: 14px;
+    padding: 8px 0;
+    border-radius: 8px;
+    margin:0 8px 8px 8px;
+    width: 600px;
+}
+
+/*MEDIA POPUP*/
+.media-menu {
+  min-width: 416px;
+  max-width: 416px;
+  background-color: var(--base);
+  border-radius: 6px;
+  border: 2px solid var(--base);
+}
+.media-menu .thumbnail {
+  border: 4px solid var(--text);
+  border-radius: 6px;
+}
+.media-menu .title,
+.media-menu .artist,
+.media-menu .source {
+  font-size: 16px;
+  font-weight: bold;
+  font-family: Arial;
+  color: var(--text);
+  margin-left: 10px;
+}
+.media-menu .artist {
+  font-size: 13px;
+  color: var(--subtext1);
+  margin-top: 5px;
+  margin-bottom: 0px;
+}
+.media-menu .source {
+  font-size: 14px;
+  color: var(--base);
+  font-weight: bold;
+  font-family: Arial;
+  border-radius: 6px;
+  background-color: var(--text);
+  padding: 2px 6px;
+}
+.media-menu .source.firefox {
+  background-color: #c6c6c6;
+  color: #131313;
+}
+.media-menu .source.spotify {
+  background-color: #919191;
+  color: #131313;
+}
+.media-menu .source.edge {
+  background-color: #c6c6c6;
+  color: #131313;
+}
+.media-menu .source.windows-media {
+  background-color: #c6c6c6;
+  color: #131313;
+}
+.media-menu .btn {
+  font-family: "Segoe Fluent Icons";
+  font-size: 14px;
+  font-weight: bold;
+  min-width: 40px;
+  max-width: 40px;
+  min-height: 40px;
+  max-height: 40px;
+  color: var(--text);
+}
+.media-menu .btn.prev {
+  margin-left: 10px;
+  color: var(--text);
+}
+.media-menu .btn:hover {
+  color: var(--icon);
+  background-color: transparent;
+}
+.media-menu .btn.play {
+  background-color: var(--base);
+  font-size: 20px;
+}
+.media-menu .btn.disabled:hover,
+.media-menu .btn.disabled {
+  color: var(--text);
+  background-color: rgba(0, 0, 0, 0);
+}
+.media-menu .playback-time {
+  font-size: 14px;
+  font-family: Arial;
+  font-weight: bold;
+  color: var(--text);
+  margin-top: 12px;
+  min-width: 100px;
+}
+.media-menu .progress-slider {
+  height: 10px;
+  border-radius: 3px;
+  color: var(--text);
+}
+.media-menu .progress-slider::groove {
+  background: var(--subtext0);
+  height: 4px;
+  border-radius: 3px;
+}
+.media-menu .progress-slider::groove:hover {
+  background: var(--subtext0);
+  height: 6px;
+  border-radius: 3px;
+}
+.media-menu .progress-slider::sub-page {
+  background: var(--text);
+  border-radius: 6px;
+  height: 4px;
+}
+
+.wallpapers-gallery-buttons:hover {
+    background-color:#1f1f1f;
+}
+.wallpapers-gallery-image {
+    border: 4px solid transparent;
+    border-radius: 10px;
+}
+.wallpapers-gallery-image:hover {
+    border: 4px solid rgb(71, 71, 71);
+}
+.wallpapers-gallery-image.focused {
+    border: 4px solid #c6c6c6;
+}
+/*POWER WIDGET*/
+.power-menu-widget {
+    padding: 0 8px;
+    margin: 5px 4px 5px 2px;
+    background-color: rgba(40, 40, 40, 0.4);
+    border-radius: 10px;
+}
+.power-menu-widget .label {
+    color: #c6c6c6;
+    font-size: 15px;
+}
+/*POWER MENU POPUP*/
+.uptime {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--text);
+    font-weight: 600;
+    font-family: "JetBrainsMono NFP";
+}
+.power-menu-popup .button {
+    padding: 0;
+    width: 160px;
+    height: 240px;
+    border-radius: 14px;
+    background-color: rgba(20, 20, 20, 0.92);
+    font-family: "JetBrainsMono NFP";
+    color: var(--lavender);
+    border: 2px solid var(--subtext0);
+}
+.power-menu-popup .button.hover {
+    background-color: rgba(40, 40, 40, 0.4);
+    border: 2px solid var(--icon);
+}
+.power-menu-popup .button .label {
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    font-family: "JetBrainsMono NFP";
+}
+.power-menu-popup .button .icon {
+    font-size: 64px;
+    padding-top: 54px;
+    color: var(--icon);
+}
+.power-menu-popup .button.cancel .icon {
+    color: #c6c6c6;
+}
+.power-menu-popup .button.cancel .label {
+    color: #c6c6c6;
+}
+.cava-widget {
+    padding: 0 8px;
+    margin: 5px 2px;
+    border: 0px solid var(--surface2);
+    border-radius: 10px;
+    background-color: rgba(40, 40, 40, 0.4);
+}
+/*GITHUB WIDGET*/
+.github-widget {
+    padding: 0;
+}
+.github-widget .icon {
+    font-size: 16px;
+}
+/*GITHUB DROPDOWN*/
+.github-menu    {
+    background-color:  rgba(20, 20, 20, 0.2);
+    max-height: 500px;
+    min-height: 500px;
+    min-width: 420px;
+}
+.github-menu .header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 15px;
+    font-weight: 400;
+    font-family: 'Segoe UI';
+    padding: 8px;
+    color: white;
+    background-color: rgba(20, 20, 20, 0.75);
+}
+.github-menu .footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12px;
+    padding: 4px 8px 6px 8px;
+    font-family: 'Segoe UI';
+    color: #c6c6c6;
+    background-color: rgba(20, 20, 20, 0.75);
+}
+.github-menu .contents {
+    background-color:  rgba(20, 20, 20, 0.2);
+}
+.github-menu .contents .item {
+    min-height: 40px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+}
+.github-menu .contents .item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0);
+}
+.github-menu .contents .item .title,
+.github-menu .contents .item .description {
+    color: #c6c6c6;
+    font-family: Segoe UI;
+}
+.github-menu .contents .item .title {
+    font-size: 14px;
+    font-weight: 600; 
+}
+.github-menu .contents .item .description {
+    font-size: 12px;
+    font-weight: 500
+}
+.github-menu .contents .item.new .title,
+.github-menu .contents .item.new .description {
+    color: #c6c6c6
+}
+.github-menu .contents .item .icon {
+    font-size: 16px;
+    padding-right: 0;
+    padding-left: 8px;
+    padding-right: 4px;
+    color: #c6c6c6;
+}
+.github-menu .contents .item.new .icon {
+    color: #c6c6c6;
+}
+
+/*SYSTEM TRAY*/
+.systray {
+  padding: 0;
+  margin: 0;
+  border: 0px solid var(--base);
+  padding-bottom: 0px;
+  padding-right: 5px;
+  padding-left: 5px;
+  border-radius: 6px;
+  padding-bottom: 0px;
+}
+.systray .button {
+  background: transparent;
+  margin-bottom: 5px;
+  margin-top: 5px;
+  padding-bottom: 0px;
+  
+}
+.systray .unpinned-visibility-btn {
+  border-radius: 6px;
+  color: var(--text);
+  font-family: "Segoe Fluent Icons";
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.systray .label {
+    background-color: #c6c6c6;
+}
+
+.taskbar-widget {
+    padding-left: -2;
+}
+
+.taskbar-widget .app-container {
+    border: 0px solid var(--text);
+    margin: 4px 2px;
+    border-radius: 6px;
+    padding: 0 4px;
+    padding-bottom: 0px;
+    background-color: var(--green);
+}
+.taskbar-widget .app-container.foreground {
+    background-color: var(--icon);
+    border: 0px solid var(--text);
+    border-radius: 6px;
+}
+.taskbar-widget .app-container.flashing {
+    background-color: rgba(198, 198, 198, 0.63);
+}
+.taskbar-widget .app-container.running {
+    background-color: var(--text);
+    border: 0px solid var(--base);
+    border-radius: 6px;
+}
+.taskbar-widget .app-container:hover {
+    background-color: #c6c6c6
+}
+.taskbar-widget .app-container .app-title {
+    padding-top: 0;
+    padding-left: 4px;
+    color: var(--base);
+}
+/* Taskbar preview popup is very limited in styling options, do not use margins/paddings here */
+.taskbar-preview {
+    border-radius: 8px; 
+    background-color: var(--base); 
+}
+.taskbar-preview.flashing { 
+    background-color: #131313;
+}
+.taskbar-preview .header {
+    padding-bottom: 12px;
+    padding-top: 4px;
+}
+.taskbar-preview .header .title {
+    color: var(--text);
+    font-family: "Segoe UI";
+    font-weight: 600;
+    font-size: 13px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== CAELESTIA STYLE ===== */
+.yasb-bar {
+    background-color: transparent;
+    padding: 0;
+}
+.container-left,
+.container-center,
+.container-right {
+    background-color: rgba(20, 20, 20, 0.72);
+    border: 1px solid rgba(198, 198, 198, 0.18);
+    border-radius: 18px;
+    padding: 0 6px;
+    margin: 2px 0;
+}
+/* widgets inside a pill do not need their own box */
+.home-widget,
+.komorebi-workspaces,
+.active-window-widget,
+.volume-widget,
+.media-widget,
+.notifications-widget,
+.cpu-widget,
+.memory-widget,
+.wallpapers-widget,
+.power-menu-widget,
+.cava-widget {
+    background-color: transparent;
+    border-radius: 12px;
+}
+.home-widget:hover,
+.volume-widget:hover,
+.media-widget:hover,
+.cpu-widget:hover,
+.memory-widget:hover,
+.notifications-widget:hover,
+.wallpapers-widget:hover,
+.power-menu-widget:hover {
+    background-color: rgba(198, 198, 198, 0.14);
+}
+.clock-widget {
+    border-radius: 14px;
+}
+
+/* ===== UNIFIED FRAME ===== */
+.yasb-bar {
+    background-color: rgba(20, 20, 20, 0.72);
+    border: 1px solid rgba(198, 198, 198, 0.18);
+    border-radius: 18px;
+}
+.container-left,
+.container-center,
+.container-right {
+    background-color: transparent;
+    border: none;
+}
+
+/* BEGIN YASB POWER TRANSPARENT */
+.power-menu-popup {
+  background-color: transparent !important;
+}
+
+.power-menu-popup .button {
+  background-color: rgba(24, 24, 24, 0.22) !important;
+  border: 1px solid rgba(198, 198, 198, 0.35) !important;
+  border-radius: 12px !important;
+  margin: 0 8px !important;
+  padding: 0 !important;
+}
+
+.power-menu-popup .button.hover,
+.power-menu-popup .button:hover {
+  background-color: rgba(198, 198, 198, 0.16) !important;
+  border: 1px solid #c6c6c6 !important;
+}
+
+.power-menu-popup .button .icon {
+  color: #e2e2e2 !important;
+  padding-top: 28px !important;
+  padding-bottom: 6px !important;
+  margin: 0 !important;
+}
+
+.power-menu-popup .button .label {
+  color: #e2e2e2 !important;
+  padding-top: 4px !important;
+  padding-bottom: 28px !important;
+  margin: 0 !important;
+}
+
+.power-menu-popup .button.hover .icon,
+.power-menu-popup .button.hover .label,
+.power-menu-popup .button:hover .icon,
+.power-menu-popup .button:hover .label {
+  color: #ffffff !important;
+}
+/* END YASB POWER TRANSPARENT */
+
+
+
+
+
+
+/* WALLPAPER ICON WHITE */
+.wallpapers-widget .icon,
+.wallpapers-widget .label,
+.wallpapers-widget:hover .icon,
+.wallpapers-widget:hover .label {
+    color: #ffffff !important;
+}
+
+/* ===== WIFI / BLUETOOTH / CONTROL CENTER ===== */
+/*BAR WIDGETS: WIFI, BLUETOOTH, CONTROL CENTER*/
+.wifi-widget,
+.bluetooth-widget,
+.control-center-widget {
+    margin: 5px 2px;
+    padding: 0 8px;
+    background-color: transparent;
+    border-radius: 12px;
+}
+.wifi-widget:hover,
+.bluetooth-widget:hover,
+.control-center-widget:hover {
+    background-color: rgba(198, 198, 198, 0.14);
+}
+.wifi-widget .icon,
+.bluetooth-widget .icon,
+.control-center-widget .icon {
+    color: var(--icon);
+    font-size: 15px;
+}
+.bluetooth-widget .icon,
+.control-center-widget .icon {
+    font-family: "Segoe Fluent Icons";
+    font-weight: 400;
+}
+.bluetooth-widget .icon.bt-off,
+.bluetooth-widget .label.bt-off {
+    color: var(--overlay2);
+}
+.bluetooth-widget .icon.bt-on,
+.bluetooth-widget .label.bt-on {
+    color: var(--subtext1);
+}
+.bluetooth-widget .icon.bt-connected,
+.bluetooth-widget .label.bt-connected {
+    color: var(--icon);
+}
+
+/*WIFI POPUP*/
+.wifi-menu {
+    font-family: 'Segoe UI';
+    background-color: var(--mantle);
+    border: 1px solid var(--subtext0);
+    border-radius: 10px;
+    min-width: 375px;
+    min-height: 375px;
+    max-height: 350px;
+}
+.wifi-menu .progress-bar {
+    max-height: 2px;
+    color: var(--icon);
+}
+.wifi-menu .header {
+    font-family: 'Segoe UI';
+    font-size: 14px;
+    padding: 12px;
+    background-color: var(--crust);
+    border-bottom: 1px solid rgba(198, 198, 198, 0.2);
+}
+.wifi-menu .error-message {
+    font-family: 'Segoe UI';
+    font-size: 13px;
+    padding: 12px;
+    background-color: #92242d;
+    color: #ffdad6;
+}
+.wifi-menu .wifi-list {
+    background-color: transparent;
+}
+.wifi-menu .wifi-item {
+    min-height: 35px;
+    padding: 2px 12px;
+    margin: 2px 4px;
+}
+.wifi-menu .wifi-item:hover {
+    background-color: rgba(198, 198, 198, 0.1);
+    border-radius: 6px;
+}
+.wifi-menu .wifi-item[active=true] {
+    background-color: rgba(198, 198, 198, 0.16);
+    border-radius: 6px;
+    min-height: 80px;
+}
+.wifi-menu .wifi-item .icon {
+    font-family: 'Segoe Fluent Icons';
+    font-size: 24px;
+    margin-right: 10px;
+    color: var(--icon);
+}
+.wifi-menu .wifi-item .name,
+.wifi-menu .wifi-item .status,
+.wifi-menu .wifi-item .strength,
+.wifi-menu .wifi-item .password {
+    font-family: 'Segoe UI';
+    font-size: 14px;
+    background-color: transparent;
+}
+.wifi-menu .wifi-item .status,
+.wifi-menu .wifi-item .strength {
+    color: var(--subtext1);
+}
+.wifi-menu .wifi-item .controls-container {
+    padding-top: 8px;
+}
+.wifi-menu .wifi-item .connect {
+    background-color: var(--icon);
+    color: var(--base);
+    padding: 4px 30px;
+    border-radius: 6px;
+    border: none;
+    font-size: 13px;
+}
+.wifi-menu .wifi-item .connect:hover {
+    background-color: var(--mauve);
+}
+.wifi-menu .wifi-item .connect:pressed {
+    background-color: var(--text);
+}
+.wifi-menu .footer {
+    font-size: 12px;
+    padding: 12px;
+    color: var(--subtext1);
+    background-color: var(--crust);
+    border-top: 1px solid rgba(198, 198, 198, 0.2);
+}
+.wifi-menu .footer .settings-button {
+    font-family: 'Segoe UI';
+    background-color: transparent;
+    border: none;
+    min-width: 26px;
+    min-height: 26px;
+}
+.wifi-menu .footer .refresh-icon {
+    font-family: 'Segoe Fluent Icons';
+    background-color: transparent;
+    border: none;
+    min-width: 26px;
+    min-height: 26px;
+    color: var(--icon);
+}
+.wifi-menu .footer .refresh-icon:hover {
+    background-color: rgba(198, 198, 198, 0.12);
+    border-radius: 6px;
+}
+
+/*BLUETOOTH POPUP*/
+.bluetooth-menu {
+    background-color: var(--mantle);
+    border: 1px solid var(--subtext0);
+    border-radius: 10px;
+    min-width: 360px;
+    min-height: 420px;
+}
+.bluetooth-menu .header {
+    padding: 12px;
+    background-color: var(--crust);
+    border-bottom: 1px solid rgba(198, 198, 198, 0.2);
+}
+.bluetooth-menu .header .title {
+    font-family: 'Segoe UI';
+    font-size: 14px;
+}
+.bluetooth-menu .header .power-button {
+    background-color: var(--surface2);
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    padding: 4px 14px;
+    margin-left: 8px;
+}
+.bluetooth-menu .header .power-button:checked {
+    background-color: var(--icon);
+    color: var(--base);
+}
+.bluetooth-menu .progress-bar {
+    min-height: 2px;
+    max-height: 2px;
+    color: var(--icon);
+}
+.bluetooth-menu .bluetooth-list,
+.bluetooth-menu .section {
+    background-color: transparent;
+}
+.bluetooth-menu .section-title {
+    font-family: 'Segoe UI';
+    font-size: 12px;
+    padding: 10px 12px 4px;
+    color: var(--subtext0);
+}
+.bluetooth-menu .error-message {
+    font-size: 12px;
+    padding: 6px 0;
+    background-color: #92242d;
+    color: #ffdad6;
+}
+.bluetooth-menu .bluetooth-item {
+    min-height: 44px;
+    padding: 6px 12px;
+    margin: 2px 4px;
+    border-radius: 6px;
+}
+.bluetooth-menu .bluetooth-item:hover {
+    background-color: rgba(198, 198, 198, 0.1);
+}
+.bluetooth-menu .bluetooth-item.active {
+    background-color: rgba(198, 198, 198, 0.16);
+}
+.bluetooth-menu .bluetooth-item .icon {
+    font-family: 'Segoe Fluent Icons';
+    font-size: 18px;
+    margin-right: 12px;
+    min-width: 28px;
+    font-weight: 400;
+    color: var(--icon);
+}
+.bluetooth-menu .bluetooth-item .name {
+    font-family: 'Segoe UI';
+    font-size: 14px;
+}
+.bluetooth-menu .bluetooth-item .status {
+    font-family: 'Segoe UI';
+    font-size: 12px;
+    color: var(--subtext1);
+}
+.bluetooth-menu .bluetooth-item .battery {
+    font-size: 13px;
+    padding-right: 6px;
+}
+.bluetooth-menu .bluetooth-item .battery-icon {
+    font-family: 'Segoe Fluent Icons';
+    font-size: 18px;
+    font-weight: 400;
+}
+.bluetooth-menu .bluetooth-item .controls-container {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+.bluetooth-menu .bluetooth-item .connect {
+    background-color: var(--icon);
+    color: var(--base);
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: none;
+    font-size: 12px;
+}
+.bluetooth-menu .bluetooth-item .connect:hover {
+    background-color: var(--mauve);
+}
+.bluetooth-menu .footer {
+    padding: 8px 12px;
+    background-color: var(--crust);
+    border-top: 1px solid rgba(198, 198, 198, 0.2);
+}
+.bluetooth-menu .footer .settings-button {
+    background-color: transparent;
+    border: none;
+    font-size: 12px;
+}
+.bluetooth-menu .footer .scan-icon {
+    font-family: 'Segoe Fluent Icons';
+    background-color: transparent;
+    border: none;
+    font-weight: 400;
+    min-width: 28px;
+    min-height: 28px;
+    color: var(--icon);
+    border-radius: 6px;
+}
+.bluetooth-menu .footer .scan-icon:hover {
+    background-color: rgba(198, 198, 198, 0.12);
+}
+
+/*CONTROL CENTER POPUP*/
+.control-center-menu {
+    background-color: var(--mantle);
+    border: 1px solid var(--subtext0);
+    border-radius: 10px;
+    min-width: 360px;
+}
+.control-center-menu .section {
+    background: transparent;
+    margin: 0;
+    padding: 16px 12px;
+    border-bottom: 1px solid rgba(198, 198, 198, 0.12);
+}
+.control-center-menu .section.system-controls {
+    padding: 12px 16px 0 16px;
+}
+.control-center-menu .section.sliders {
+    padding: 16px;
+}
+.control-center-menu .section.media,
+.control-center-menu .section.power,
+.control-center-menu .section.system-controls {
+    border-bottom: 1px solid rgba(0, 0, 0, 0);
+}
+
+/* Font ikon Segoe Fluent */
+.control-center-menu .section.system-controls .button,
+.control-center-menu .section.quick-actions .button .icon,
+.control-center-menu .section.sliders .slider .icon,
+.control-center-menu .section.sliders .slider .source-selector,
+.control-center-menu .section.power .plan-name .icon,
+.control-center-menu .section.power .mode-name .icon,
+.control-center-menu .section.media .button {
+    font-family: "Segoe Fluent Icons";
+    font-weight: 400;
+}
+
+/* System controls (profil, settings, lock, power) */
+.control-center-menu .section.system-controls .button {
+    background-color: var(--surface2);
+    border-radius: 16px;
+    min-height: 32px;
+    max-height: 32px;
+    min-width: 32px;
+    max-width: 32px;
+    font-size: 14px;
+    color: var(--icon);
+}
+.control-center-menu .section.system-controls .button:hover {
+    background-color: rgba(198, 198, 198, 0.2);
+}
+
+/* Quick actions */
+.control-center-menu .section.quick-actions .button {
+    margin: 0 4px;
+}
+.control-center-menu .section.quick-actions .button .icon {
+    font-size: 16px;
+    background-color: var(--surface2);
+    border: 1px solid rgba(198, 198, 198, 0.12);
+    min-height: 48px;
+    border-radius: 8px;
+    color: var(--text);
+}
+.control-center-menu .section.quick-actions .button .icon:hover {
+    background-color: rgba(198, 198, 198, 0.14);
+}
+.control-center-menu .section.quick-actions .button.active .icon {
+    background-color: var(--icon);
+    border: 1px solid var(--icon);
+    color: var(--base);
+}
+.control-center-menu .section.quick-actions .button.active .icon:hover {
+    background-color: var(--mauve);
+}
+.control-center-menu .section.quick-actions .button .title {
+    font-size: 11px;
+    margin: 4px 0 8px 0;
+}
+
+/* Sliders */
+.control-center-menu .section.sliders .slider {
+    background: transparent;
+    border: none;
+    min-height: 34px;
+    margin: 0 4px;
+}
+.control-center-menu .section.sliders .slider .icon {
+    font-size: 16px;
+    min-width: 36px;
+    color: var(--icon);
+}
+.control-center-menu .section.sliders .slider .value {
+    min-width: 36px;
+    font-size: 12px;
+}
+.control-center-menu .section.sliders .slider .source-selector {
+    font-size: 12px;
+    color: var(--subtext1);
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    margin-left: 4px;
+}
+.control-center-menu .section.sliders .slider .source-selector:hover {
+    background-color: rgba(198, 198, 198, 0.12);
+}
+.control-center-menu .section.sliders .slider .slider-control::groove {
+    background: var(--overlay1);
+    height: 4px;
+    border-radius: 2px;
+}
+.control-center-menu .section.sliders .slider .slider-control::sub-page {
+    background: var(--icon);
+    height: 4px;
+    border-radius: 2px;
+}
+.control-center-menu .section.sliders .slider .slider-control::handle {
+    background: var(--icon);
+    width: 14px;
+    height: 14px;
+    margin: -5px 0;
+    border-radius: 7px;
+}
+
+/* Power plan & mode */
+.control-center-menu .section.power .plan-name,
+.control-center-menu .section.power .mode-name {
+    background: var(--surface2);
+    border: 1px solid rgba(198, 198, 198, 0.12);
+    border-radius: 8px;
+    min-height: 36px;
+    margin: 0 4px;
+    padding: 6px 10px;
+}
+.control-center-menu .section.power .plan-name:hover,
+.control-center-menu .section.power .mode-name:hover {
+    background: rgba(198, 198, 198, 0.12);
+}
+.control-center-menu .section.power .plan-name .title,
+.control-center-menu .section.power .mode-name .title {
+    font-size: 11px;
+    color: var(--subtext0);
+}
+.control-center-menu .section.power .plan-name .subtext,
+.control-center-menu .section.power .mode-name .subtext {
+    font-size: 13px;
+}
+.control-center-menu .section.power .plan-name .icon,
+.control-center-menu .section.power .mode-name .icon {
+    color: var(--icon);
+    font-size: 14px;
+}
+
+/* Media */
+.control-center-menu .section.media {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 12px;
+    border-top: 1px solid rgba(198, 198, 198, 0.12);
+}
+.control-center-menu .section.media .track-info {
+    padding-left: 8px;
+}
+.control-center-menu .section.media .title {
+    font-size: 13px;
+}
+.control-center-menu .section.media .subtext {
+    font-size: 12px;
+    color: var(--subtext0);
+}
+.control-center-menu .section.media .button {
+    font-size: 14px;
+    background-color: rgba(0, 0, 0, 0);
+    min-width: 32px;
+    min-height: 32px;
+    max-width: 32px;
+    max-height: 32px;
+    border-radius: 6px;
+    margin: 0 0 0 4px;
+    color: var(--icon);
+}
+.control-center-menu .section.media .button:hover {
+    background-color: rgba(198, 198, 198, 0.12);
+}
+.control-center-menu .section.media .button.disabled,
+.control-center-menu .section.media .button.disabled:hover {
+    background-color: rgba(0, 0, 0, 0);
+    opacity: 0.5;
+}
+
+/* Dropdown (power, source selector) di dalam control center */
+.control-center-menu .context-menu {
+    background-color: var(--base);
+    padding: 4px 0;
+    font-family: "Segoe UI";
+    font-size: 12px;
+}
+.control-center-menu .context-menu::item {
+    background-color: transparent;
+    padding: 6px 12px;
+    margin: 2px 6px;
+    border-radius: 4px;
+    min-width: 100px;
+}
+.control-center-menu .context-menu::item:selected {
+    background-color: rgba(198, 198, 198, 0.16);
+}
+.control-center-menu .context-menu::indicator:checked {
+    width: 4px;
+    height: 12px;
+    background-color: var(--icon);
+    border-radius: 2px;
+}
+
+/* WIFI_STATUS_START */
+.control-center-menu .section.quick-actions .button.open_wifi .icon {
+    background-color: var(--icon);
+    border: 1px solid var(--icon);
+    color: var(--base);
+}
+/* WIFI_STATUS_END */

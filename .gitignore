@@ -1,0 +1,17 @@
+# local data / secret
+.env
+*.log
+*.bak
+logs/
+__pycache__/
+cache/
+Thumbs.db
+desktop.ini
+
+# backup installer
+.arch-rising-backup/
+
+# backup YASB
+yasb/*.pre-*
+yasb/*.bak*
+yasb/*.clean
