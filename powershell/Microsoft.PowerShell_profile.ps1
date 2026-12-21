@@ -22,3 +22,20 @@ Set-PSReadLineOption -Colors @{
     Default            = '#FFFFFF'
     ContinuationPrompt = '#FFFFFF'
 }
+
+function newjava($nama) {
+    $folder = "$HOME\Documents\Java\$nama"
+    New-Item -ItemType Directory -Force $folder | Out-Null
+    Set-Location $folder
+    git init -q
+    if (!(Test-Path Main.java)) {
+        @"
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Halo!");
+    }
+}
+"@ | Set-Content Main.java
+    }
+    nvim Main.java
+}
