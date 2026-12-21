@@ -4,8 +4,8 @@
     "type": "builtin",
     "source": "arch",
     "color": {
-      "2": "bright_black",
-      "1": "white"
+      "1": "white",
+      "2": "bright_black"
     },
     "padding": {
       "left": 2,
@@ -25,7 +25,13 @@
     }
   },
   "modules": [
-    "title",
+    "break",
+    "break",
+    "break",
+    {
+      "type": "title",
+      "format": "{user-name}@Windows 11 Pro"
+    },
     "separator",
     "os",
     "host",
@@ -34,11 +40,12 @@
     "packages",
     {
       "type": "wm",
-      "format": "{pretty-name}"
+      "key": "WM",
+      "format": "Komorebi"
     },
     {
       "type": "theme",
-      "format": "Fluent (Dark Mode)"
+      "format": "Windows Arch (Dark Mode)"
     },
     "terminal",
     "terminalfont",
@@ -61,10 +68,7 @@
       "paddingLeft": 0,
       "block": {
         "width": 2,
-        "range": [
-          0,
-          7
-        ]
+        "range": [0, 7]
       }
     }
   ]
