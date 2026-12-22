@@ -7,8 +7,8 @@ view = view.small
 background
 {
 color = #191919
-opacity = 20
-// effect = 1
+opacity = 60
+effect = 1
 }
 
 item
@@ -35,10 +35,10 @@ select-disabled = #212121
 border
 {
 enabled = true
-size = 2
+size = 1
 color = #C8C8C8
 opacity = 100
-radius = 6
+radius = 8
 }
 
 shadow
