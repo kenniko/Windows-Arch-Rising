@@ -3311,10 +3311,10 @@ body {
     --accent-5: #878787;
     --accent-new: #e2e2e2;
 
-    --online: #e2e2e2;
-    --idle: #a1a1a1;
-    --dnd: #7a7a7a;
-    --streaming: #c6c6c6;
+    --online: #23a55a;
+    --idle: #f0b232;
+    --dnd: #f23f43;
+    --streaming: #9147ff;
 
     --border-hover: rgba(198, 198, 198, 0.40);
 }
@@ -3342,4 +3342,26 @@ body,
 }
 [class*="trailing_"] [class*="winButtons_"]::before {
     display: none !important;
+}
+
+/* warna status asli Discord */
+:root,
+body,
+.theme-dark:not(.custom-user-profile-theme) {
+    --online: #23a55a;
+    --status-online: #23a55a;
+    --text-status-online: #23a55a;
+    --icon-status-online: #23a55a;
+    --idle: #f0b232;
+    --status-idle: #f0b232;
+    --text-status-idle: #f0b232;
+    --icon-status-idle: #f0b232;
+    --dnd: #f23f43;
+    --status-dnd: #f23f43;
+    --text-status-dnd: #f23f43;
+    --icon-status-dnd: #f23f43;
+    --offline: #80848e;
+    --status-offline: #80848e;
+    --text-status-offline: #80848e;
+    --icon-status-offline: #80848e;
 }
