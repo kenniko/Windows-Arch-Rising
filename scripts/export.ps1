@@ -125,7 +125,7 @@ $spice = (Get-Command spicetify -ErrorAction SilentlyContinue).Source
 if ($spice) {
     $ud = (& $spice path userdata).Trim()
     $ct = (& $spice config current_theme).Trim()
-    if ($ct) { Export-Dir (Join-Path $ud "Themes\$ct") (Join-Path $Repo "spicetify\Themes\$ct") "Spicetify theme $ct" }
+    if ($ct -and (Test-Path -LiteralPath $ud)) { Export-Dir (Join-Path $ud "Themes\$ct") (Join-Path $Repo "spicetify\Themes\$ct") "Spicetify theme $ct" }
 }
 
 # Discord themes (Vencord): only the enabled ones, if readable
