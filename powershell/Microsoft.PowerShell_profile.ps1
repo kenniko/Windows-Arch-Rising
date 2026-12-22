@@ -1,4 +1,4 @@
-# Windows Arch Rising - PowerShell 7 profile
+﻿# Windows Arch Rising - PowerShell 7 profile
 
 # system info on every new shell (skipped when fastfetch is not installed)
 if (Get-Command fastfetch -ErrorAction SilentlyContinue) { fastfetch }

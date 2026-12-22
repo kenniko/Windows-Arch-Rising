@@ -12,10 +12,10 @@
   "mouse_follows_focus": false,
   "animation": {
     "enabled": true,
-    "duration": 150,
-    "fps": 300,
+    "duration": 100,
+    "fps": 75,
     "style": {
-      "movement": "EaseInOutQuad",
+      "movement": "EaseOutSine",
       "transparency": "Linear"
     }
   },
@@ -80,11 +80,6 @@
   "ignore_rules": [
     {
       "kind": "Exe",
-      "id": "explorer.exe",
-      "matching_strategy": "Equals"
-    },
-    {
-      "kind": "Exe",
       "id": "ACShadows.exe",
       "matching_strategy": "Equals"
     },
@@ -121,6 +116,11 @@
     {
       "kind": "Exe",
       "id": "SearchHost.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Class",
+      "id": "OperationStatusWindow",
       "matching_strategy": "Equals"
     }
   ],

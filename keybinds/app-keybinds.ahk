@@ -7,6 +7,9 @@ ScratchDebug := false
 Pending := Map()      ; exe -> state of an app that was just launched and is still loading
 HiddenWins := Map()   ; hwnd -> true, windows hidden by the scratchpad (shown again on exit)
 
+LastApp := Map()     ; exe -> window that had focus before the scratchpad opened
+Watching := Map()    ; hwnd -> timer that waits for the scratchpad window to close
+
 OnExit(ShowHiddenOnExit)
 
 ; Hide primary and secondary taskbars (plus any StartAllBack translucent layer) immediately on launch
@@ -149,6 +152,14 @@ Scratchpad(exe, launch, fallback := "", ratio := 0) {
         try Run("komorebic float-rule exe " exe, , "Hide")   ; keep it out of tiling
     }
 
+    ; remember where the focus was, so it can go back there afterwards
+    if (front := WinExist("A")) {
+        try {
+            if (WinGetProcessName("ahk_id " front) != exe)
+                LastApp[exe] := front
+        }
+    }
+
     hwnd := FindMain(exe)
     if !hwnd {
         Tip(exe ": launching")
@@ -261,11 +272,50 @@ ShowWin(hwnd, ratio) {
             HiddenWins.Delete(hwnd)
         PlaceWin(hwnd, ratio)
         WinActivate id
+        try WatchClose(hwnd, WinGetProcessName(id))
     } finally {
         DetectHiddenWindows prev
     }
     ; Some apps restore their old bounds a moment after showing, so place once more
     SetTimer(PlaceWin.Bind(hwnd, ratio, true), -900)
+}
+
+; Works for every way of closing: Win+D, Win+Q, Alt+F4 or the app's own button
+WatchClose(hwnd, exe) {
+    if Watching.Has(hwnd)
+        return
+    fn := CheckClosed.Bind(hwnd, exe)
+    Watching[hwnd] := fn
+    SetTimer(fn, 150)
+}
+
+CheckClosed(hwnd, exe) {
+    if !Watching.Has(hwnd)
+        return
+    id := "ahk_id " hwnd
+    prev := A_DetectHiddenWindows
+    DetectHiddenWindows true
+    open := false
+    try open := WinExist(id) && (WinGetStyle(id) & 0x10000000) && (WinGetMinMax(id) != -1)
+    DetectHiddenWindows prev
+    if open
+        return
+    SetTimer(Watching[hwnd], 0)
+    Watching.Delete(hwnd)
+    if LastApp.Has(exe)
+        FocusBack(LastApp[exe])
+}
+
+FocusBack(hwnd) {
+    id := "ahk_id " hwnd
+    try {
+        if (!WinExist(id) || WinGetMinMax(id) = -1)
+            return
+        cloaked := 0   ; non-zero = on another komorebi workspace, leave it there
+        DllCall("dwmapi\DwmGetWindowAttribute", "ptr", hwnd, "uint", 14, "int*", &cloaked, "uint", 4)
+        if !cloaked
+            WinActivate id
+    }
 }
 
 ; Hide instead of minimize: with the taskbar hidden, minimized windows pile up in a corner
