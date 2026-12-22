@@ -63,7 +63,6 @@
     },
     "break",
     {
-      "type": "colors",
       "symbol": "block",
       "paddingLeft": 0,
       "block": {
