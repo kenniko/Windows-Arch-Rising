@@ -81,7 +81,7 @@ SetTimer(EnsureMasir, -2000)
 #w::Run "chrome"
 #+w::Run "chrome --incognito"
 #c::Run "code"
-#e::Run '"C:\Program Files\winrust-files\rs-files.exe"'
+#e::Run "explorer"
 
 ; --- Komorebi & YASB Keybinds (Caelestia Style) ---
 #1::Run "komorebic focus-workspace 0", , "Hide"
