@@ -1421,3 +1421,26 @@
 .komorebi-active-layout .icon {
     font-size: 15px;
 }
+
+/* ===== KALENDER: teks terang di latar gelap ===== */
+.calendar {
+    background-color: var(--base);
+    border: 1px solid var(--overlay0);
+    border-radius: 18px;
+    padding: 8px 12px;
+}
+.calendar .calendar-table,
+.calendar .calendar-table::item {
+    background-color: var(--base);
+    color: var(--text);
+}
+.calendar .calendar-table::item:selected {
+    background-color: var(--overlay0);
+    color: #ffffff;
+    border-radius: 6px;
+}
+.calendar .day-label,
+.calendar .month-label,
+.calendar .date-label {
+    color: var(--text);
+}

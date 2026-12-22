@@ -61,10 +61,10 @@
         x:Key="WindowBorderStyle"
         BasedOn="{StaticResource BaseWindowBorderStyle}"
         TargetType="{x:Type Border}">
-        <Setter Property="BorderThickness" Value="1 1 1 0" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="#2EC6C6C6" />
         <Setter Property="Background" Value="#C8121212" />
-        <Setter Property="CornerRadius" Value="28 28 0 0" />
+        <Setter Property="CornerRadius" Value="28" />
         <Setter Property="UseLayoutRounding" Value="True" />
     </Style>
     <Style
