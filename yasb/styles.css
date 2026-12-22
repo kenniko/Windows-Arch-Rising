@@ -1391,3 +1391,11 @@
     color: var(--base);
 }
 /* WIFI_STATUS_END */
+
+/* ===== MEDIA DI SEBELAH JAM ===== */
+.media-widget .btn {
+    font-family: "Segoe Fluent Icons";
+    font-size: 12px;
+    font-weight: 400;
+    padding: 0 4px;
+}
