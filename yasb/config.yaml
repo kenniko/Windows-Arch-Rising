@@ -27,7 +27,7 @@ bars:
       width: "85%"
       height: 40
     padding:
-      top: 8
+      top: 0
       left: 12
       bottom: 0
       right: 12
@@ -314,7 +314,7 @@ widgets:
     type: "komorebi.active_layout.ActiveLayoutWidget"
     options:
       hide_if_offline: true
-      label: "{layout_name}"
+      label: "<span>{icon}</span>"
       layouts: ['bsp', 'columns', 'rows', 'grid', 'vertical_stack', 'horizontal_stack', 'ultrawide_vertical_stack','right_main_vertical_stack']
       layout_icons:
         bsp: "\uebeb"

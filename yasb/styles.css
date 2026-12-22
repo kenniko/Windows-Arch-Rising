@@ -1399,3 +1399,25 @@
     font-weight: 400;
     padding: 0 4px;
 }
+
+/* ===== BAR MENEMPEL ATAS ===== */
+.yasb-bar {
+    border-top: none;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+}
+/* ===== JAM DAN LAYOUT LEBIH LEMBUT ===== */
+.clock-widget,
+.komorebi-active-layout {
+    background-color: rgba(198, 198, 198, 0.14);
+}
+.clock-widget .label,
+.komorebi-active-layout .label,
+.komorebi-active-layout .icon {
+    color: var(--text);
+}
+.komorebi-active-layout .icon {
+    font-size: 15px;
+}
